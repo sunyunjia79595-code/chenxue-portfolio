@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="程雪的视觉设计与插画项目详情。">
+  <meta name="theme-color" content="#ffffff">
+  <title>项目作品 — 程雪 Cheng Xue</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body class="project-page">
+  <a class="skip-link" href="#project-content">跳到项目内容</a>
+  <header class="site-header wrap">
+    <a href="index.html" class="wordmark" aria-label="程雪，首页">程雪<span class="wordmark-dot" aria-hidden="true"></span></a>
+    <nav aria-label="主导航"><details class="work-menu"><summary>作品目录</summary><div class="work-menu-list"></div></details><a href="index.html#about">关于</a><a href="index.html#contact">联系</a></nav>
+    <a class="download-link" href="assets/cheng-xue-portfolio.pdf" download="程雪_作品集.pdf">作品集 PDF<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+  </header>
+  <main id="project-content" class="wrap">
+    <div class="project-topline"><a class="back-link" href="index.html#work"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m7-7-7 7 7 7"/></svg>所有作品</a><span id="project-category"></span></div>
+    <div id="project-intro" class="project-intro"></div>
+    <div class="project-gallery" id="project-gallery"></div>
+    <nav id="project-next" class="project-next" aria-label="相邻项目"></nav>
+    <noscript><p>请开启 JavaScript 浏览项目，或使用页首的 PDF 下载。</p></noscript>
+  </main>
+  <dialog class="lightbox" id="lightbox" aria-label="作品图片查看器">
+    <div class="lightbox-toolbar"><span id="lightbox-caption"></span><button type="button" class="lightbox-close" aria-label="关闭图片查看器"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 5 14 14M5 19 19 5"/></svg></button></div>
+    <div class="lightbox-stage"><button type="button" class="lightbox-prev" aria-label="上一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 4-8 8 8 8"/></svg></button><img id="lightbox-image" alt=""><button type="button" class="lightbox-next" aria-label="下一张"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8"/></svg></button></div>
+    <div class="lightbox-bottom"><span>左右方向键切换 · Esc 关闭</span><a id="lightbox-original" target="_blank" rel="noopener">查看原尺寸<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a></div>
+  </dialog>
+  <footer class="site-footer wrap"><span>程雪 / Cheng Xue</span><a href="mailto:aquavelvets@outlook.com">联系我</a><a href="#">回到顶部<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a></footer>
+</body>
+</html>

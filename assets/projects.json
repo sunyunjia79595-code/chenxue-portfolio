@@ -1,0 +1,452 @@
+[
+  {
+    "id": "matisse",
+    "title": "马蒂斯的马蒂斯",
+    "en": "Matisse by Matisse",
+    "category": "exhibition",
+    "cover": 13,
+    "pages": [
+      13,
+      14,
+      15,
+      16,
+      17,
+      18
+    ],
+    "labels": [
+      "海报与邀请函",
+      "展册",
+      "票务长图",
+      "宣传设计物料",
+      "宣传设计物料",
+      "宣传设计物料"
+    ],
+    "summary": "围绕展览展开的系列视觉物料，呈现海报、邀请函、展册与宣传设计的不同形式。",
+    "tags": [
+      "海报",
+      "展册",
+      "宣传物料"
+    ],
+    "color": "#1e3e8c"
+  },
+  {
+    "id": "gala-2024",
+    "title": "UCCA Gala 2024",
+    "en": "Gala Visual Identity",
+    "category": "event",
+    "cover": 61,
+    "pages": [
+      61,
+      62,
+      63,
+      64
+    ],
+    "labels": [
+      "活动主视觉",
+      "邀请函与活动物料",
+      "印刷物料",
+      "活动现场"
+    ],
+    "summary": "2024 UCCA Gala 主视觉及其在邀请函、工作证、印刷品与活动现场中的应用。",
+    "tags": [
+      "主视觉",
+      "活动物料",
+      "现场应用"
+    ],
+    "color": "#080829"
+  },
+  {
+    "id": "ucca-clay",
+    "title": "UCCA 陶美术馆文创视觉",
+    "en": "UCCA Clay Cultural and Creative VI",
+    "category": "identity",
+    "cover": 43,
+    "pages": [
+      43,
+      44
+    ],
+    "labels": [
+      "文创视觉图形",
+      "托特包、杯子与冰箱贴"
+    ],
+    "summary": "设计灵感取自陶艺制作中水与火两种自然元素、美术馆独特的建筑形态、环绕场馆的竹林，以及宜兴特产紫砂壶。",
+    "tags": [
+      "视觉系统",
+      "文创产品"
+    ],
+    "color": "#454441"
+  },
+  {
+    "id": "downtown",
+    "title": "下城往事",
+    "en": "Somewhere Downtown: Art in 1980s New York",
+    "fullTitle": "下城往事：1980 年代的纽约艺术现场",
+    "category": "exhibition",
+    "cover": 4,
+    "pages": [
+      4,
+      5,
+      6,
+      7,
+      8
+    ],
+    "labels": [
+      "海报与邀请函",
+      "展册",
+      "票务长图",
+      "宣传设计物料",
+      "贴纸"
+    ],
+    "summary": "从展览海报到展册、宣传长图与贴纸，展示「下城往事」的系列视觉物料。",
+    "tags": [
+      "展览视觉",
+      "宣传物料",
+      "贴纸"
+    ],
+    "color": "#f3d940"
+  },
+  {
+    "id": "modern-time",
+    "title": "现代主义漫步",
+    "en": "Modern Time",
+    "category": "exhibition",
+    "cover": 19,
+    "pages": [
+      19,
+      20,
+      21,
+      22,
+      23,
+      24
+    ],
+    "labels": [
+      "海报与邀请函",
+      "展册",
+      "票务长图",
+      "手机壁纸",
+      "宣传设计物料",
+      "宣传设计物料"
+    ],
+    "summary": "包含海报、邀请函、展册、票务长图、手机壁纸与其他宣传设计物料。",
+    "tags": [
+      "展览视觉",
+      "数字物料",
+      "插画延展"
+    ],
+    "color": "#e2b193"
+  },
+  {
+    "id": "illustrations",
+    "title": "插画选集",
+    "en": "Selected Illustrations",
+    "category": "illustration",
+    "cover": 66,
+    "pages": [
+      66,
+      67,
+      68,
+      69,
+      70
+    ],
+    "labels": [
+      "插画作品",
+      "插画作品",
+      "插画作品",
+      "插画作品",
+      "插画作品"
+    ],
+    "summary": "作品集中的插画选页，包含人物、室内空间、植物、静物与时尚主题的视觉表达。",
+    "tags": [
+      "插画",
+      "图像表达"
+    ],
+    "color": "#f1f1f1"
+  },
+  {
+    "id": "anicka-yi",
+    "title": "安妮卡·易：另一种进化",
+    "en": "Anicka Yi: There Exists Another Evolution, But in This One",
+    "category": "exhibition",
+    "cover": 30,
+    "pages": [
+      30,
+      31,
+      32,
+      33
+    ],
+    "labels": [
+      "海报与邀请函",
+      "展册",
+      "票务长图",
+      "宣传设计物料"
+    ],
+    "summary": "围绕「另一种进化」展览，呈现海报、邀请函、展册与线上宣传物料。",
+    "tags": [
+      "海报",
+      "展册",
+      "宣传物料"
+    ],
+    "color": "#72933c"
+  },
+  {
+    "id": "cny-gift",
+    "title": "UCCA × 一坐一忘",
+    "en": "CNY Co-branded Gift Set",
+    "fullTitle": "UCCA × 一坐一忘新春合作礼盒",
+    "category": "identity",
+    "cover": 49,
+    "pages": [
+      49,
+      50
+    ],
+    "labels": [
+      "联名礼盒视觉图形",
+      "礼盒实物与应用"
+    ],
+    "summary": "根据一坐一忘 VI 的风格，重新设计了 UCCA 的建筑和 logo 等，组合成新的一套视觉作为新春礼盒的 VI。",
+    "tags": [
+      "联名视觉",
+      "礼盒设计"
+    ],
+    "color": "#c40024"
+  },
+  {
+    "id": "lawrence-weiner",
+    "title": "劳伦斯·韦纳：追求幸福，越快越好",
+    "en": "Lawrence Weiner: A Pursuit of Happiness ASAP",
+    "category": "exhibition",
+    "cover": 25,
+    "pages": [
+      25,
+      26,
+      27,
+      28,
+      29
+    ],
+    "labels": [
+      "海报与邀请函",
+      "展册",
+      "票务长图",
+      "宣传设计物料",
+      "宣传设计物料"
+    ],
+    "summary": "由展览海报延展到展册、票务长图与宣传设计的一组视觉物料。",
+    "tags": [
+      "海报",
+      "展册",
+      "宣传物料"
+    ],
+    "color": "#389fd5"
+  },
+  {
+    "id": "geng-jianyi",
+    "title": "他是谁？耿建翌作品回顾展",
+    "en": "Who Is He? A Geng Jianyi Retrospective",
+    "category": "exhibition",
+    "cover": 9,
+    "pages": [
+      9,
+      10,
+      11,
+      12
+    ],
+    "labels": [
+      "海报与邀请函",
+      "展册",
+      "票务长图",
+      "宣传设计物料"
+    ],
+    "summary": "展览海报、邀请函、展册与票务宣传物料的系列呈现。",
+    "tags": [
+      "海报",
+      "展册",
+      "宣传物料"
+    ],
+    "color": "#f2d6a0"
+  },
+  {
+    "id": "gala-2023",
+    "title": "UCCA Gala 2023",
+    "en": "Gala Visual Identity",
+    "category": "event",
+    "cover": 57,
+    "pages": [
+      57,
+      58,
+      59,
+      60
+    ],
+    "labels": [
+      "活动主视觉",
+      "邀请函与活动物料",
+      "印刷物料",
+      "活动现场"
+    ],
+    "summary": "2023 UCCA Gala 主视觉，及其在邀请函、工作证、印刷品与活动现场中的延展。",
+    "tags": [
+      "主视觉",
+      "活动物料",
+      "现场应用"
+    ],
+    "color": "#d52c1c"
+  },
+  {
+    "id": "new-year",
+    "title": "新年红包系列",
+    "en": "Lunar New Year Red Packet Collection",
+    "category": "identity",
+    "cover": 47,
+    "pages": [
+      47,
+      48
+    ],
+    "labels": [
+      "生肖红包系列",
+      "新春贺卡与红包"
+    ],
+    "summary": "以 UCCA 视觉语言中的构成（半弧图形）为基础，设计生肖形象。",
+    "tags": [
+      "图形设计",
+      "印刷应用"
+    ],
+    "color": "#c4172b"
+  },
+  {
+    "id": "rauschenberg",
+    "title": "劳森伯格与爵士乐：九个细节",
+    "en": "Rauschenberg in Jazz: Nine Details",
+    "category": "identity",
+    "cover": 37,
+    "pages": [
+      37,
+      38,
+      39,
+      40
+    ],
+    "labels": [
+      "项目视觉",
+      "折页设计",
+      "印刷实物",
+      "宣传长图"
+    ],
+    "summary": "以印刷物料与宣传长图，呈现「劳森伯格与爵士乐：九个细节」的项目视觉。",
+    "tags": [
+      "印刷设计",
+      "宣传长图"
+    ],
+    "color": "#eaba32"
+  },
+  {
+    "id": "souvenir-fan",
+    "title": "把建筑带在手边",
+    "en": "UCCA Souvenir Fan",
+    "fullTitle": "UCCA 文创扇子",
+    "category": "identity",
+    "cover": 45,
+    "pages": [
+      45,
+      46
+    ],
+    "labels": [
+      "文创扇子设计",
+      "实物应用"
+    ],
+    "summary": "将 UCCA 北京场馆的标志性门头嵌入六边形作为异形扇面，配色灵感来自场馆外立面的红砖、白墙和银色包豪斯风格材料，彰显 UCCA 的建筑特色。",
+    "tags": [
+      "文创产品",
+      "建筑图形"
+    ],
+    "color": "#cc1526"
+  },
+  {
+    "id": "gala-pins",
+    "title": "艺术家认捐徽章",
+    "en": "UCCA Gala 2024 Fundraising Pins",
+    "fullTitle": "UCCA Gala 2024 认捐徽章",
+    "category": "identity",
+    "cover": 52,
+    "pages": [
+      52,
+      53,
+      54,
+      55
+    ],
+    "labels": [
+      "艺术家徽章设计",
+      "手稿与徽章",
+      "认捐折页",
+      "现场佩戴"
+    ],
+    "summary": "为 2024 年 Gala 设计了即将在 UCCA 做展览的 4 位艺术家的认捐徽章，包括 Anicka Yi、Pipilotti Rist、杨福东和 Luc Tuymans。",
+    "tags": [
+      "人物插画",
+      "徽章",
+      "折页"
+    ],
+    "color": "#05002d"
+  },
+  {
+    "id": "slide-show",
+    "title": "幻 / 灯",
+    "en": "Slide / Show: Light Images in Chinese Contemporary Art",
+    "fullTitle": "幻 / 灯：中国当代艺术中的光影图像",
+    "category": "exhibition",
+    "cover": 34,
+    "pages": [
+      34,
+      35
+    ],
+    "labels": [
+      "海报与邀请函",
+      "展册"
+    ],
+    "summary": "展览海报、邀请函与展册设计。",
+    "tags": [
+      "海报",
+      "展册"
+    ],
+    "color": "#eee"
+  },
+  {
+    "id": "souvenir-stamps",
+    "title": "把美术馆留在纸上",
+    "en": "UCCA Souvenir Stamps",
+    "fullTitle": "UCCA 文创印章",
+    "category": "identity",
+    "cover": 41,
+    "pages": [
+      41,
+      42
+    ],
+    "labels": [
+      "文创印章图形",
+      "印章实物与使用"
+    ],
+    "summary": "文创印章的图形设计与实物应用，呈现不同场馆的建筑形象。",
+    "tags": [
+      "文创产品",
+      "图形设计"
+    ],
+    "color": "#c8112b"
+  },
+  {
+    "id": "ucca-kids",
+    "title": "UCCA Kids",
+    "en": "Dianping Shop Page Design",
+    "fullTitle": "UCCA Kids 大众点评页面装修",
+    "category": "identity",
+    "cover": 51,
+    "pages": [
+      51
+    ],
+    "labels": [
+      "门店头像与大众点评页面"
+    ],
+    "summary": "UCCA Kids 大众点评页面装修，包含门店头像与页面视觉。",
+    "tags": [
+      "页面视觉",
+      "品牌延展"
+    ],
+    "color": "#e83825"
+  }
+]

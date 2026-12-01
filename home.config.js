@@ -1,0 +1,1 @@
+var e={name:"程雪",skin:"assets/skin-template.png",languages:["zh"],weather:null,start:{weather:"clear",time:"day"},dock:["directory"],mailbox:{endpoint:"",email:"aquavelvets@outlook.com",turnstileSitekey:""},plugins:["artwork-click"],badge:!1};export{e as default};

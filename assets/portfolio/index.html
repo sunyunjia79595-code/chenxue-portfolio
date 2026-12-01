@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="程雪的视觉设计与插画作品集：展览视觉、品牌文创、活动主视觉及插画。">
+  <meta name="theme-color" content="#ffffff">
+  <title>程雪 Cheng Xue — 视觉设计与插画</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/ArchivoBlack-Regular.ttf" as="font" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <script src="projects.js" defer></script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#work">跳到作品</a>
+  <header class="site-header home-header wrap">
+    <nav aria-label="主导航">
+      <details class="work-menu"><summary>作品目录</summary><div class="work-menu-list"></div></details>
+      <a href="#about">关于</a>
+      <a href="#contact">联系</a>
+    </nav>
+    <a class="download-link" href="assets/cheng-xue-portfolio.pdf" download="程雪_作品集.pdf">作品集 PDF<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg></a>
+  </header>
+  <main>
+    <section class="intro wrap" aria-labelledby="intro-title">
+      <h1 id="intro-title"><img src="assets/portfolio-banner.webp" width="3368" height="1380" alt="PORTFOLIO · 程雪作品集" fetchpriority="high"></h1>
+      <div class="intro-bottom">
+        <p class="intro-role">程雪<span>视觉设计 / 插画</span></p>
+        <a href="#work" class="browse-link">浏览作品<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M5 14l7 7 7-7"/></svg></a>
+      </div>
+    </section>
+
+    <section id="work" class="work-section wrap" aria-labelledby="work-title">
+      <div class="work-toolbar">
+        <h2 id="work-title">作品<span id="work-count" aria-hidden="true">18</span></h2>
+        <div class="filters" role="group" aria-label="按作品类别筛选">
+          <button type="button" data-filter="all" aria-pressed="true">全部</button>
+          <button type="button" data-filter="exhibition" aria-pressed="false">展览视觉</button>
+          <button type="button" data-filter="identity" aria-pressed="false">品牌与文创</button>
+          <button type="button" data-filter="event" aria-pressed="false">活动视觉</button>
+          <button type="button" data-filter="illustration" aria-pressed="false">插画</button>
+        </div>
+      </div>
+      <p id="filter-status" class="sr-only" role="status" aria-live="polite"></p>
+      <div class="project-grid" id="project-grid"></div>
+      <noscript><p>请开启 JavaScript 浏览项目，或使用页首的 PDF 下载。</p></noscript>
+    </section>
+
+    <section id="about" class="about-section" aria-labelledby="about-title">
+      <div class="about-inner wrap">
+        <div class="about-art"><img src="assets/fountain-semicircles.webp" alt="两个交错半圆中的黑白喷泉图形" width="1080" height="2106" loading="lazy"></div>
+        <div class="about-copy">
+          <h2 id="about-title">你好，<br>我是程雪。</h2>
+          <p class="about-lead">视觉设计，也画插画。</p>
+          <p>我的作品围绕展览与文化艺术展开，涵盖展览视觉、印刷出版物、文创产品、活动主视觉与插画。</p>
+          <p>这里可以看到一组图形如何走进海报、展册、物件与现场，也可以看到独立的插画表达。</p>
+          <div class="disciplines"><span>展览视觉</span><span>品牌延展</span><span>印刷与文创</span><span>插画</span></div>
+        </div>
+      </div>
+    </section>
+    <section id="contact" class="contact-section wrap" aria-labelledby="contact-title">
+      <h2 id="contact-title">联系程雪</h2>
+      <dl class="contact-list">
+        <div><dt>邮箱</dt><dd><a href="mailto:aquavelvets@outlook.com">aquavelvets@outlook.com</a></dd></div>
+        <div><dt>电话</dt><dd><a href="tel:+8615652947299">+86 156 5294 7299</a></dd></div>
+        <div><dt>微信</dt><dd>aquavelvets</dd></div>
+      </dl>
+    </section>
+  </main>
+  <footer class="site-footer wrap"><span>程雪 / Cheng Xue</span><span>视觉设计与插画</span><a href="#">回到顶部<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V3M5 10l7-7 7 7"/></svg></a></footer>
+</body>
+</html>

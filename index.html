@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<!-- Pick the language before the first paint, so the loading line never swaps
+     mid-flight. The rules match engine/lang.js: ?lang, then the saved choice,
+     then the browser's. Long text carries both languages and style.css shows
+     one; this only decides which, early enough to avoid a flash. -->
+<script>(function(){var q=new URLSearchParams(location.search).get('lang'),s=null;try{s=localStorage.getItem('homecraft-lang')}catch(e){}var l=q==='en'||q==='zh'?q:(s==='en'||s==='zh'?s:(((navigator.languages&&navigator.languages[0])||navigator.language||'').toLowerCase().indexOf('zh')===0?'zh':'en'));document.documentElement.lang=l==='en'?'en':'zh-CN';window.__homecraftLang=l})();</script>
+<meta name="theme-color" content="#7fb2e8">
+<!-- The world draws its own day and night. -->
+<meta name="color-scheme" content="only light">
+<meta name="darkreader-lock">
+<title>程雪的个人展厅</title>
+<meta name="description" content="走进程雪的个人展厅，浏览展览视觉、品牌文创、活动视觉与插画作品。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="程雪的个人展厅">
+<meta property="og:description" content="程雪的视觉设计与插画作品展">
+<meta property="og:image" content="assets/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/portfolio/assets/favicon.svg">
+<link rel="stylesheet" href="engine/style.css">
+<link rel="stylesheet" href="assets/gallery-ui.css">
+<script type="importmap">{"imports":{
+  "three":"./vendor/three/three.module.min.js",
+  "@engine/":"./engine/",
+  "@world/":"./world/",
+  "@config":"./home.config.js"
+}}</script>
+</head>
+<body><header class="gallery-heading"><div><strong>程雪的个人展厅</strong><span>视觉设计 · 插画</span></div><nav aria-label="展厅操作"><button type="button" data-gallery-open="directory">作品目录</button><button type="button" data-gallery-open="view-contact-card">联系程雪</button><button type="button" data-gallery-reset>进入展厅</button></nav></header><div class="visit-bar"><button class="satchel" type="button" aria-label="打开物品栏">▦ 物品栏 <output>0</output></button><button class="camera-home" type="button">回正视角</button></div>
+<dialog id="conversation" aria-labelledby="speaker-name">
+  <img class="speaker-portrait" src="assets/contact-portrait.png" alt="">
+  <div class="speech">
+    <h2 id="speaker-name">程雪</h2>
+    <p class="speech-line" aria-hidden="true"></p>
+    <span class="spoken-line" aria-live="polite" aria-atomic="true"></span>
+    <div class="speech-choices"></div>
+    <div class="speech-nav">
+      <button type="button" class="speech-previous" hidden>上一句</button>
+      <button type="button" class="speech-next">继续</button>
+    </div>
+  </div>
+  <button type="button" class="speech-close" aria-label="结束交谈">×</button>
+</dialog>
+<dialog id="discovery" aria-labelledby="discovery-title">
+  <header><h2 id="discovery-title"></h2><button type="button" data-dismiss aria-label="关闭">×</button></header>
+  <div class="discovery-body"></div>
+</dialog>
+<main id="world" aria-label="程雪的个人展厅"></main>
+<div id="loading"><div class="loading-logo" data-loading-logo aria-hidden="true"></div><div class="bar" role="progressbar" aria-label="Loading world" aria-valuemin="0" aria-valuemax="100" aria-valuenow="8"><i></i></div><span class="loading-status"><span lang="zh-CN">加载中 8%</span><span lang="en">Loading 8%</span></span></div>
+
+<section id="pages">
+<article class="page" data-station="directory" data-icon="works"><h2>作品目录</h2><div class="gallery-index"><div class="directory-intro"><span>18 个项目，点击查看。</span><nav aria-label="作品集浏览方式"><a href="assets/portfolio/index.html" target="_blank" rel="noopener">普通网页版</a><a href="assets/portfolio/assets/cheng-xue-portfolio.pdf" download="程雪_作品集.pdf">下载 PDF</a></nav></div><section class="directory-group"><h3>展览视觉</h3><div class="index-grid"><a class="index-work" href="#matisse" data-open="matisse"><img src="assets/portfolio/assets/thumb-13.webp" alt="马蒂斯的马蒂斯" loading="lazy" width="800" height="566"><span>马蒂斯的马蒂斯</span></a><a class="index-work" href="#downtown" data-open="downtown"><img src="assets/portfolio/assets/thumb-04.webp" alt="下城往事" loading="lazy" width="800" height="566"><span>下城往事</span></a><a class="index-work" href="#modern-time" data-open="modern-time"><img src="assets/portfolio/assets/thumb-19.webp" alt="现代主义漫步" loading="lazy" width="800" height="566"><span>现代主义漫步</span></a><a class="index-work" href="#anicka-yi" data-open="anicka-yi"><img src="assets/portfolio/assets/thumb-30.webp" alt="安妮卡·易：另一种进化" loading="lazy" width="800" height="566"><span>安妮卡·易：另一种进化</span></a><a class="index-work" href="#lawrence-weiner" data-open="lawrence-weiner"><img src="assets/portfolio/assets/thumb-25.webp" alt="劳伦斯·韦纳：追求幸福，越快越好" loading="lazy" width="800" height="566"><span>劳伦斯·韦纳：追求幸福，越快越好</span></a><a class="index-work" href="#geng-jianyi" data-open="geng-jianyi"><img src="assets/portfolio/assets/thumb-09.webp" alt="他是谁？耿建翌作品回顾展" loading="lazy" width="800" height="566"><span>他是谁？耿建翌作品回顾展</span></a><a class="index-work" href="#slide-show" data-open="slide-show"><img src="assets/portfolio/assets/thumb-34.webp" alt="幻 / 灯" loading="lazy" width="800" height="566"><span>幻 / 灯</span></a></div></section><section class="directory-group"><h3>品牌与文创</h3><div class="index-grid"><a class="index-work" href="#ucca-clay" data-open="ucca-clay"><img src="assets/portfolio/assets/thumb-43.webp" alt="UCCA 陶美术馆文创视觉" loading="lazy" width="800" height="566"><span>UCCA 陶美术馆文创视觉</span></a><a class="index-work" href="#cny-gift" data-open="cny-gift"><img src="assets/portfolio/assets/thumb-49.webp" alt="UCCA × 一坐一忘" loading="lazy" width="800" height="566"><span>UCCA × 一坐一忘</span></a><a class="index-work" href="#new-year" data-open="new-year"><img src="assets/portfolio/assets/thumb-47.webp" alt="新年红包系列" loading="lazy" width="800" height="566"><span>新年红包系列</span></a><a class="index-work" href="#rauschenberg" data-open="rauschenberg"><img src="assets/portfolio/assets/thumb-37.webp" alt="劳森伯格与爵士乐：九个细节" loading="lazy" width="800" height="566"><span>劳森伯格与爵士乐：九个细节</span></a><a class="index-work" href="#souvenir-fan" data-open="souvenir-fan"><img src="assets/portfolio/assets/thumb-45.webp" alt="把建筑带在手边" loading="lazy" width="800" height="566"><span>把建筑带在手边</span></a><a class="index-work" href="#gala-pins" data-open="gala-pins"><img src="assets/portfolio/assets/thumb-52.webp" alt="艺术家认捐徽章" loading="lazy" width="800" height="566"><span>艺术家认捐徽章</span></a><a class="index-work" href="#souvenir-stamps" data-open="souvenir-stamps"><img src="assets/portfolio/assets/thumb-41.webp" alt="把美术馆留在纸上" loading="lazy" width="800" height="566"><span>把美术馆留在纸上</span></a><a class="index-work" href="#ucca-kids" data-open="ucca-kids"><img src="assets/portfolio/assets/thumb-51.webp" alt="UCCA Kids" loading="lazy" width="800" height="566"><span>UCCA Kids</span></a></div></section><section class="directory-group"><h3>活动视觉</h3><div class="index-grid"><a class="index-work" href="#gala-2024" data-open="gala-2024"><img src="assets/portfolio/assets/thumb-61.webp" alt="UCCA Gala 2024" loading="lazy" width="800" height="566"><span>UCCA Gala 2024</span></a><a class="index-work" href="#gala-2023" data-open="gala-2023"><img src="assets/portfolio/assets/thumb-57.webp" alt="UCCA Gala 2023" loading="lazy" width="800" height="566"><span>UCCA Gala 2023</span></a></div></section><section class="directory-group"><h3>插画</h3><div class="index-grid"><a class="index-work" href="#illustrations" data-open="illustrations"><img src="assets/portfolio/assets/thumb-66.webp" alt="插画选集" loading="lazy" width="800" height="566"><span>插画选集</span></a></div></section></div></article>
+<article class="page" data-station="contact-card" data-icon="works"><h2>联系程雪</h2><div class="pixel-contact"><div class="contact-identity"><p class="contact-name">程雪</p><img src="assets/contact-portrait.png" width="96" height="120" alt="程雪的像素小人证件照"></div><dl><div><dt>手机</dt><dd><a href="tel:+8615652947299">+86 156 5294 7299</a></dd></div><div><dt>邮箱</dt><dd><a href="mailto:aquavelvets@outlook.com">aquavelvets@outlook.com</a></dd></div></dl></div></article>
+<article class="page" data-station="exhibition" data-icon="works"><h2>展览视觉</h2><div class="gallery-index"><div class="index-grid"><a class="index-work" href="#matisse" data-open="matisse"><img src="assets/portfolio/assets/thumb-13.webp" alt="马蒂斯的马蒂斯" loading="lazy" width="800" height="566"><span>马蒂斯的马蒂斯</span></a><a class="index-work" href="#downtown" data-open="downtown"><img src="assets/portfolio/assets/thumb-04.webp" alt="下城往事" loading="lazy" width="800" height="566"><span>下城往事</span></a><a class="index-work" href="#modern-time" data-open="modern-time"><img src="assets/portfolio/assets/thumb-19.webp" alt="现代主义漫步" loading="lazy" width="800" height="566"><span>现代主义漫步</span></a><a class="index-work" href="#anicka-yi" data-open="anicka-yi"><img src="assets/portfolio/assets/thumb-30.webp" alt="安妮卡·易：另一种进化" loading="lazy" width="800" height="566"><span>安妮卡·易：另一种进化</span></a><a class="index-work" href="#lawrence-weiner" data-open="lawrence-weiner"><img src="assets/portfolio/assets/thumb-25.webp" alt="劳伦斯·韦纳：追求幸福，越快越好" loading="lazy" width="800" height="566"><span>劳伦斯·韦纳：追求幸福，越快越好</span></a><a class="index-work" href="#geng-jianyi" data-open="geng-jianyi"><img src="assets/portfolio/assets/thumb-09.webp" alt="他是谁？耿建翌作品回顾展" loading="lazy" width="800" height="566"><span>他是谁？耿建翌作品回顾展</span></a><a class="index-work" href="#slide-show" data-open="slide-show"><img src="assets/portfolio/assets/thumb-34.webp" alt="幻 / 灯" loading="lazy" width="800" height="566"><span>幻 / 灯</span></a></div></div></article>
+<article class="page" data-station="identity" data-icon="works"><h2>品牌与文创</h2><div class="gallery-index"><div class="index-grid"><a class="index-work" href="#ucca-clay" data-open="ucca-clay"><img src="assets/portfolio/assets/thumb-43.webp" alt="UCCA 陶美术馆文创视觉" loading="lazy" width="800" height="566"><span>UCCA 陶美术馆文创视觉</span></a><a class="index-work" href="#cny-gift" data-open="cny-gift"><img src="assets/portfolio/assets/thumb-49.webp" alt="UCCA × 一坐一忘" loading="lazy" width="800" height="566"><span>UCCA × 一坐一忘</span></a><a class="index-work" href="#new-year" data-open="new-year"><img src="assets/portfolio/assets/thumb-47.webp" alt="新年红包系列" loading="lazy" width="800" height="566"><span>新年红包系列</span></a><a class="index-work" href="#rauschenberg" data-open="rauschenberg"><img src="assets/portfolio/assets/thumb-37.webp" alt="劳森伯格与爵士乐：九个细节" loading="lazy" width="800" height="566"><span>劳森伯格与爵士乐：九个细节</span></a><a class="index-work" href="#souvenir-fan" data-open="souvenir-fan"><img src="assets/portfolio/assets/thumb-45.webp" alt="把建筑带在手边" loading="lazy" width="800" height="566"><span>把建筑带在手边</span></a><a class="index-work" href="#gala-pins" data-open="gala-pins"><img src="assets/portfolio/assets/thumb-52.webp" alt="艺术家认捐徽章" loading="lazy" width="800" height="566"><span>艺术家认捐徽章</span></a><a class="index-work" href="#souvenir-stamps" data-open="souvenir-stamps"><img src="assets/portfolio/assets/thumb-41.webp" alt="把美术馆留在纸上" loading="lazy" width="800" height="566"><span>把美术馆留在纸上</span></a><a class="index-work" href="#ucca-kids" data-open="ucca-kids"><img src="assets/portfolio/assets/thumb-51.webp" alt="UCCA Kids" loading="lazy" width="800" height="566"><span>UCCA Kids</span></a></div></div></article>
+<article class="page" data-station="event" data-icon="works"><h2>活动视觉</h2><div class="gallery-index"><div class="index-grid"><a class="index-work" href="#gala-2024" data-open="gala-2024"><img src="assets/portfolio/assets/thumb-61.webp" alt="UCCA Gala 2024" loading="lazy" width="800" height="566"><span>UCCA Gala 2024</span></a><a class="index-work" href="#gala-2023" data-open="gala-2023"><img src="assets/portfolio/assets/thumb-57.webp" alt="UCCA Gala 2023" loading="lazy" width="800" height="566"><span>UCCA Gala 2023</span></a></div></div></article>
+<article class="page" data-station="illustration" data-icon="works"><h2>插画</h2><div class="gallery-index"><div class="index-grid"><a class="index-work" href="#illustrations" data-open="illustrations"><img src="assets/portfolio/assets/thumb-66.webp" alt="插画选集" loading="lazy" width="800" height="566"><span>插画选集</span></a></div></div></article>
+<article class="page" data-station="matisse" data-icon="works" data-embed="assets/portfolio/project.html?work=matisse"><h2>马蒂斯的马蒂斯</h2></article>
+<article class="page" data-station="gala-2024" data-icon="works" data-embed="assets/portfolio/project.html?work=gala-2024"><h2>UCCA Gala 2024</h2></article>
+<article class="page" data-station="ucca-clay" data-icon="works" data-embed="assets/portfolio/project.html?work=ucca-clay"><h2>UCCA 陶美术馆文创视觉</h2></article>
+<article class="page" data-station="downtown" data-icon="works" data-embed="assets/portfolio/project.html?work=downtown"><h2>下城往事</h2></article>
+<article class="page" data-station="modern-time" data-icon="works" data-embed="assets/portfolio/project.html?work=modern-time"><h2>现代主义漫步</h2></article>
+<article class="page" data-station="illustrations" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="anicka-yi" data-icon="works" data-embed="assets/portfolio/project.html?work=anicka-yi"><h2>安妮卡·易：另一种进化</h2></article>
+<article class="page" data-station="cny-gift" data-icon="works" data-embed="assets/portfolio/project.html?work=cny-gift"><h2>UCCA × 一坐一忘</h2></article>
+<article class="page" data-station="lawrence-weiner" data-icon="works" data-embed="assets/portfolio/project.html?work=lawrence-weiner"><h2>劳伦斯·韦纳：追求幸福，越快越好</h2></article>
+<article class="page" data-station="geng-jianyi" data-icon="works" data-embed="assets/portfolio/project.html?work=geng-jianyi"><h2>他是谁？耿建翌作品回顾展</h2></article>
+<article class="page" data-station="gala-2023" data-icon="works" data-embed="assets/portfolio/project.html?work=gala-2023"><h2>UCCA Gala 2023</h2></article>
+<article class="page" data-station="new-year" data-icon="works" data-embed="assets/portfolio/project.html?work=new-year"><h2>新年红包系列</h2></article>
+<article class="page" data-station="rauschenberg" data-icon="works" data-embed="assets/portfolio/project.html?work=rauschenberg"><h2>劳森伯格与爵士乐：九个细节</h2></article>
+<article class="page" data-station="souvenir-fan" data-icon="works" data-embed="assets/portfolio/project.html?work=souvenir-fan"><h2>把建筑带在手边</h2></article>
+<article class="page" data-station="gala-pins" data-icon="works" data-embed="assets/portfolio/project.html?work=gala-pins"><h2>艺术家认捐徽章</h2></article>
+<article class="page" data-station="slide-show" data-icon="works" data-embed="assets/portfolio/project.html?work=slide-show"><h2>幻 / 灯</h2></article>
+<article class="page" data-station="souvenir-stamps" data-icon="works" data-embed="assets/portfolio/project.html?work=souvenir-stamps"><h2>把美术馆留在纸上</h2></article>
+<article class="page" data-station="ucca-kids" data-icon="works" data-embed="assets/portfolio/project.html?work=ucca-kids"><h2>UCCA Kids</h2></article>
+<article class="page" data-station="illustration-1" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="illustration-2" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="illustration-3" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="illustration-4" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="illustration-5" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="illustration-6" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="illustration-7" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="illustration-8" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="portfolio" data-icon="works" data-embed="assets/portfolio/index.html"><h2>全部作品</h2></article>
+<article class="page" data-station="view-contact-card" data-icon="works"><h2>联系程雪</h2><div class="pixel-contact"><div class="contact-identity"><p class="contact-name">程雪</p><img src="assets/contact-portrait.png" width="96" height="120" alt="程雪的像素小人证件照"></div><dl><div><dt>手机</dt><dd><a href="tel:+8615652947299">+86 156 5294 7299</a></dd></div><div><dt>邮箱</dt><dd><a href="mailto:aquavelvets@outlook.com">aquavelvets@outlook.com</a></dd></div></dl></div></article>
+<article class="page" data-station="view-exhibition" data-icon="works"><h2>展览视觉</h2><div class="gallery-index"><div class="index-grid"><a class="index-work" href="#matisse" data-open="matisse"><img src="assets/portfolio/assets/thumb-13.webp" alt="马蒂斯的马蒂斯" loading="lazy" width="800" height="566"><span>马蒂斯的马蒂斯</span></a><a class="index-work" href="#downtown" data-open="downtown"><img src="assets/portfolio/assets/thumb-04.webp" alt="下城往事" loading="lazy" width="800" height="566"><span>下城往事</span></a><a class="index-work" href="#modern-time" data-open="modern-time"><img src="assets/portfolio/assets/thumb-19.webp" alt="现代主义漫步" loading="lazy" width="800" height="566"><span>现代主义漫步</span></a><a class="index-work" href="#anicka-yi" data-open="anicka-yi"><img src="assets/portfolio/assets/thumb-30.webp" alt="安妮卡·易：另一种进化" loading="lazy" width="800" height="566"><span>安妮卡·易：另一种进化</span></a><a class="index-work" href="#lawrence-weiner" data-open="lawrence-weiner"><img src="assets/portfolio/assets/thumb-25.webp" alt="劳伦斯·韦纳：追求幸福，越快越好" loading="lazy" width="800" height="566"><span>劳伦斯·韦纳：追求幸福，越快越好</span></a><a class="index-work" href="#geng-jianyi" data-open="geng-jianyi"><img src="assets/portfolio/assets/thumb-09.webp" alt="他是谁？耿建翌作品回顾展" loading="lazy" width="800" height="566"><span>他是谁？耿建翌作品回顾展</span></a><a class="index-work" href="#slide-show" data-open="slide-show"><img src="assets/portfolio/assets/thumb-34.webp" alt="幻 / 灯" loading="lazy" width="800" height="566"><span>幻 / 灯</span></a></div></div></article>
+<article class="page" data-station="view-identity" data-icon="works"><h2>品牌与文创</h2><div class="gallery-index"><div class="index-grid"><a class="index-work" href="#ucca-clay" data-open="ucca-clay"><img src="assets/portfolio/assets/thumb-43.webp" alt="UCCA 陶美术馆文创视觉" loading="lazy" width="800" height="566"><span>UCCA 陶美术馆文创视觉</span></a><a class="index-work" href="#cny-gift" data-open="cny-gift"><img src="assets/portfolio/assets/thumb-49.webp" alt="UCCA × 一坐一忘" loading="lazy" width="800" height="566"><span>UCCA × 一坐一忘</span></a><a class="index-work" href="#new-year" data-open="new-year"><img src="assets/portfolio/assets/thumb-47.webp" alt="新年红包系列" loading="lazy" width="800" height="566"><span>新年红包系列</span></a><a class="index-work" href="#rauschenberg" data-open="rauschenberg"><img src="assets/portfolio/assets/thumb-37.webp" alt="劳森伯格与爵士乐：九个细节" loading="lazy" width="800" height="566"><span>劳森伯格与爵士乐：九个细节</span></a><a class="index-work" href="#souvenir-fan" data-open="souvenir-fan"><img src="assets/portfolio/assets/thumb-45.webp" alt="把建筑带在手边" loading="lazy" width="800" height="566"><span>把建筑带在手边</span></a><a class="index-work" href="#gala-pins" data-open="gala-pins"><img src="assets/portfolio/assets/thumb-52.webp" alt="艺术家认捐徽章" loading="lazy" width="800" height="566"><span>艺术家认捐徽章</span></a><a class="index-work" href="#souvenir-stamps" data-open="souvenir-stamps"><img src="assets/portfolio/assets/thumb-41.webp" alt="把美术馆留在纸上" loading="lazy" width="800" height="566"><span>把美术馆留在纸上</span></a><a class="index-work" href="#ucca-kids" data-open="ucca-kids"><img src="assets/portfolio/assets/thumb-51.webp" alt="UCCA Kids" loading="lazy" width="800" height="566"><span>UCCA Kids</span></a></div></div></article>
+<article class="page" data-station="view-event" data-icon="works"><h2>活动视觉</h2><div class="gallery-index"><div class="index-grid"><a class="index-work" href="#gala-2024" data-open="gala-2024"><img src="assets/portfolio/assets/thumb-61.webp" alt="UCCA Gala 2024" loading="lazy" width="800" height="566"><span>UCCA Gala 2024</span></a><a class="index-work" href="#gala-2023" data-open="gala-2023"><img src="assets/portfolio/assets/thumb-57.webp" alt="UCCA Gala 2023" loading="lazy" width="800" height="566"><span>UCCA Gala 2023</span></a></div></div></article>
+<article class="page" data-station="view-illustration" data-icon="works"><h2>插画</h2><div class="gallery-index"><div class="index-grid"><a class="index-work" href="#illustrations" data-open="illustrations"><img src="assets/portfolio/assets/thumb-66.webp" alt="插画选集" loading="lazy" width="800" height="566"><span>插画选集</span></a></div></div></article>
+<article class="page" data-station="view-matisse" data-icon="works" data-embed="assets/portfolio/project.html?work=matisse"><h2>马蒂斯的马蒂斯</h2></article>
+<article class="page" data-station="view-gala-2024" data-icon="works" data-embed="assets/portfolio/project.html?work=gala-2024"><h2>UCCA Gala 2024</h2></article>
+<article class="page" data-station="view-ucca-clay" data-icon="works" data-embed="assets/portfolio/project.html?work=ucca-clay"><h2>UCCA 陶美术馆文创视觉</h2></article>
+<article class="page" data-station="view-downtown" data-icon="works" data-embed="assets/portfolio/project.html?work=downtown"><h2>下城往事</h2></article>
+<article class="page" data-station="view-modern-time" data-icon="works" data-embed="assets/portfolio/project.html?work=modern-time"><h2>现代主义漫步</h2></article>
+<article class="page" data-station="view-illustrations" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="view-anicka-yi" data-icon="works" data-embed="assets/portfolio/project.html?work=anicka-yi"><h2>安妮卡·易：另一种进化</h2></article>
+<article class="page" data-station="view-cny-gift" data-icon="works" data-embed="assets/portfolio/project.html?work=cny-gift"><h2>UCCA × 一坐一忘</h2></article>
+<article class="page" data-station="view-lawrence-weiner" data-icon="works" data-embed="assets/portfolio/project.html?work=lawrence-weiner"><h2>劳伦斯·韦纳：追求幸福，越快越好</h2></article>
+<article class="page" data-station="view-geng-jianyi" data-icon="works" data-embed="assets/portfolio/project.html?work=geng-jianyi"><h2>他是谁？耿建翌作品回顾展</h2></article>
+<article class="page" data-station="view-gala-2023" data-icon="works" data-embed="assets/portfolio/project.html?work=gala-2023"><h2>UCCA Gala 2023</h2></article>
+<article class="page" data-station="view-new-year" data-icon="works" data-embed="assets/portfolio/project.html?work=new-year"><h2>新年红包系列</h2></article>
+<article class="page" data-station="view-rauschenberg" data-icon="works" data-embed="assets/portfolio/project.html?work=rauschenberg"><h2>劳森伯格与爵士乐：九个细节</h2></article>
+<article class="page" data-station="view-souvenir-fan" data-icon="works" data-embed="assets/portfolio/project.html?work=souvenir-fan"><h2>把建筑带在手边</h2></article>
+<article class="page" data-station="view-gala-pins" data-icon="works" data-embed="assets/portfolio/project.html?work=gala-pins"><h2>艺术家认捐徽章</h2></article>
+<article class="page" data-station="view-slide-show" data-icon="works" data-embed="assets/portfolio/project.html?work=slide-show"><h2>幻 / 灯</h2></article>
+<article class="page" data-station="view-souvenir-stamps" data-icon="works" data-embed="assets/portfolio/project.html?work=souvenir-stamps"><h2>把美术馆留在纸上</h2></article>
+<article class="page" data-station="view-ucca-kids" data-icon="works" data-embed="assets/portfolio/project.html?work=ucca-kids"><h2>UCCA Kids</h2></article>
+<article class="page" data-station="view-illustration-1" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="view-illustration-2" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="view-illustration-3" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="view-illustration-4" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="view-illustration-5" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="view-illustration-6" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="view-illustration-7" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="view-illustration-8" data-icon="works" data-embed="assets/portfolio/project.html?work=illustrations"><h2>插画选集</h2></article>
+<article class="page" data-station="view-portfolio" data-icon="works" data-embed="assets/portfolio/index.html"><h2>全部作品</h2></article>
+</section>
+
+<!-- file:// cannot load the world modules. -->
+<script>
+if (location.protocol === 'file:') {
+  const zh = /^zh/i.test(navigator.language), note = document.createElement('aside');
+  note.id = 'startupNotice';
+  note.innerHTML = zh
+    ? '<h2>请用本地服务器打开</h2><p>直接双击打开时，浏览器不会加载 3D 世界。在这个文件夹里运行 <code>python3 tools/serve.py</code>（Windows 用 <code>python tools/serve.py</code>），它会找一个空闲端口并自动打开页面。地址也会打印在终端里。</p>'
+    : '<h2>Open it through a local server</h2><p>Browsers don’t load the 3D world from a double-clicked file. In this folder, run <code>python3 tools/serve.py</code> (on Windows, <code>python tools/serve.py</code>). It picks a free port and opens the page. The address is also printed in the terminal.</p>';
+  document.getElementById('pages').before(note);
+  document.getElementById('loading')?.remove();
+  document.body.classList.add('plain');
+}
+</script>
+<noscript><style>#world,#hud,#loading{display:none}#pages{display:block}</style></noscript>
+<script type="module" src="engine/ui/loading-logo.js"></script>
+<script type="module" src="engine/main.js"></script>
+<script src="assets/gallery-ui.js" defer></script>
+</body>
+</html>

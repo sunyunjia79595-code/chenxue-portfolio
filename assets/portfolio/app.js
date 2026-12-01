@@ -1,6 +1,16 @@
 const $ = (selector) => document.querySelector(selector);
 const arrow = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg>';
 const pageImage = (number, thumbnail = false) => `assets/${thumbnail ? 'thumb' : 'page'}-${String(number).padStart(2, '0')}.webp`;
+const contentImageSizes = '(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) calc(100vw - 60px), (min-width: 1600px) 1504px, calc(100vw - 96px)';
+const cardImageSizes = '(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) calc((100vw - 88px) / 2), (min-width: 1600px) 738px, calc((100vw - 124px) / 2)';
+
+function portfolioImage(number, alt, sizes, priority = 'low') {
+  const stem = `assets/responsive/page-${String(number).padStart(2, '0')}`;
+  return `<picture>
+    <source type="image/avif" srcset="${stem}-800.avif 800w, ${stem}-1200.avif 1200w, ${stem}-1800.avif 1800w" sizes="${sizes}">
+    <img src="${pageImage(number)}" srcset="${pageImage(number, true)} 800w, ${stem}-1200.webp 1200w, ${pageImage(number)} 1800w" sizes="${sizes}" width="1800" height="1273" alt="${alt}" loading="${priority === 'high' ? 'eager' : 'lazy'}" fetchpriority="${priority}" decoding="async">
+  </picture>`;
+}
 
 const directory = $('.work-menu');
 const activeProject = new URLSearchParams(location.search).get('work');
@@ -38,7 +48,7 @@ if ($('#project-grid')) {
       <article class="project-card">
         <a class="project-link" href="project.html?work=${p.id}" aria-label="查看${p.title}项目">
           <div class="project-image" style="background:${p.color}">
-            <img src="${pageImage(p.cover,true)}" srcset="${pageImage(p.cover,true)} 800w, ${pageImage(p.cover)} 1800w" sizes="(max-width: 700px) calc(100vw - 40px), (min-width: 1600px) 720px, calc((100vw - 112px) / 2)" alt="${p.title}作品展示" width="1800" height="1273" ${i<2?'fetchpriority="high"':'loading="lazy"'}>
+            ${portfolioImage(p.cover, p.title + '作品展示', cardImageSizes, i < 2 ? 'auto' : 'low')}
             <span class="project-view" aria-hidden="true">查看项目${arrow}</span>
           </div>
           <div class="project-meta"><div><h3>${p.title}</h3><p lang="en">${p.en}</p></div><span class="project-category">${categories[p.category]}</span></div>
@@ -78,9 +88,9 @@ if ($('#project-gallery')) {
     $('.back-link').href = `index.html?category=${p.category}#work`;
     $('.back-link').lastChild.textContent = `${categories[p.category]}作品`;
     $('#project-intro').innerHTML = `<div class="project-heading"><h1>${p.fullTitle || p.title}</h1><p class="project-english" lang="en">${p.en}</p></div><div class="project-description"><p>${p.summary}</p><div class="project-tags">${p.tags.map(tag=>`<span>${tag}</span>`).join('')}</div></div>`;
-    $('#project-gallery').innerHTML = p.pages.map((n,i) => `<figure><button class="gallery-image" type="button" data-image="${i}" aria-label="放大查看：${p.title}，${p.labels[i]}，第 ${i+1} 张"><img src="${pageImage(n)}" width="1800" height="1273" alt="${p.title} — ${p.labels[i]}" ${i===0?'fetchpriority="high"':'loading="lazy"'}><span class="enlarge-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>放大查看</span></button><figcaption><span>${p.labels[i]}</span><span>${String(i+1).padStart(2,'0')} / ${String(p.pages.length).padStart(2,'0')}</span></figcaption></figure>`).join('');
+    $('#project-gallery').innerHTML = p.pages.map((n,i) => `<figure><button class="gallery-image" type="button" data-image="${i}" aria-label="放大查看：${p.title}，${p.labels[i]}，第 ${i+1} 张">${portfolioImage(n, p.title + ' — ' + p.labels[i], contentImageSizes, i === 0 ? 'high' : 'low')}<span class="enlarge-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>放大查看</span></button><figcaption><span>${p.labels[i]}</span><span>${String(i+1).padStart(2,'0')} / ${String(p.pages.length).padStart(2,'0')}</span></figcaption></figure>`).join('');
     const next = projects[(projectIndex+1)%projects.length];
-    $('#project-next').innerHTML = `<a href="project.html?work=${next.id}"><div><span>下一个项目</span><h2>${next.title}</h2></div>${arrow}<img src="${pageImage(next.cover,true)}" alt="${next.title}预览" width="800" height="566" loading="lazy"></a>`;
+    $('#project-next').innerHTML = `<a href="project.html?work=${next.id}"><div><span>下一个项目</span><h2>${next.title}</h2></div>${arrow}${portfolioImage(next.cover, next.title + '预览', '(max-width: 1000px) 160px, 220px')}</a>`;
     const dialog = $('#lightbox');
     let currentImage = 0;
     const showImage = (index) => {

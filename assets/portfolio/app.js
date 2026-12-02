@@ -4,11 +4,43 @@ const pageImage = (number, thumbnail = false) => `assets/${thumbnail ? 'thumb' :
 const contentImageSizes = '(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) calc(100vw - 60px), (min-width: 1600px) 1504px, calc(100vw - 96px)';
 const cardImageSizes = '(max-width: 700px) calc(100vw - 40px), (max-width: 1000px) calc((100vw - 88px) / 2), (min-width: 1600px) 738px, calc((100vw - 124px) / 2)';
 
+// Native lazy loading may fetch several screens ahead. Activate only nearby
+// artwork so unseen full-size pages do not compete with the current artwork.
+const imageObserver = 'IntersectionObserver' in window ? new IntersectionObserver(entries => {
+  for (const entry of entries) {
+    if (entry.isIntersecting) {
+      activateImage(entry.target);
+      imageObserver.unobserve(entry.target);
+    }
+  }
+}, { rootMargin: '200px 0px' }) : null;
+
+function activateImage(picture) {
+  for (const element of picture.querySelectorAll('[data-srcset], [data-src]')) {
+    for (const attr of ['srcset', 'src']) {
+      if (element.dataset[attr]) {
+        element.setAttribute(attr, element.dataset[attr]);
+        delete element.dataset[attr];
+      }
+    }
+  }
+}
+
+function observeImages(root) {
+  root.querySelectorAll('picture[data-deferred]').forEach(picture => {
+    if (imageObserver) imageObserver.observe(picture);
+    else activateImage(picture);
+  });
+}
+
 function portfolioImage(number, alt, sizes, priority = 'low') {
   const stem = `assets/responsive/page-${String(number).padStart(2, '0')}`;
-  return `<picture>
-    <source type="image/avif" srcset="${stem}-800.avif 800w, ${stem}-1200.avif 1200w, ${stem}-1800.avif 1800w" sizes="${sizes}">
-    <img src="${pageImage(number)}" srcset="${pageImage(number, true)} 800w, ${stem}-1200.webp 1200w, ${pageImage(number)} 1800w" sizes="${sizes}" width="1800" height="1273" alt="${alt}" loading="${priority === 'high' ? 'eager' : 'lazy'}" fetchpriority="${priority}" decoding="async">
+  const deferred = priority === 'low';
+  const attr = deferred ? 'data-srcset' : 'srcset';
+  const placeholder = 'data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" width="1800" height="1273"/%3E'.replaceAll('"', '%22');
+  return `<picture${deferred ? ' data-deferred' : ''}>
+    <source type="image/avif" ${attr}="${stem}-800.avif 800w, ${stem}-1200.avif 1200w, ${stem}-1800.avif 1800w" sizes="${sizes}">
+    <img src="${deferred ? placeholder : pageImage(number)}" ${deferred ? `data-src="${pageImage(number)}"` : ''} ${attr}="${pageImage(number, true)} 800w, ${stem}-1200.webp 1200w, ${pageImage(number)} 1800w" sizes="${sizes}" width="1800" height="1273" alt="${alt}" loading="eager" fetchpriority="${priority}" decoding="async">
   </picture>`;
 }
 
@@ -44,6 +76,7 @@ directory.addEventListener('focusout', event => {
 if ($('#project-grid')) {
   const renderProjects = (filter) => {
     const visible = projects.filter(p => filter === 'all' || p.category === filter);
+    imageObserver?.disconnect();
     $('#project-grid').innerHTML = visible.map((p,i) => `
       <article class="project-card">
         <a class="project-link" href="project.html?work=${p.id}" aria-label="查看${p.title}项目">
@@ -54,6 +87,7 @@ if ($('#project-grid')) {
           <div class="project-meta"><div><h3>${p.title}</h3><p lang="en">${p.en}</p></div><span class="project-category">${categories[p.category]}</span></div>
         </a>
       </article>`).join('');
+    observeImages($('#project-grid'));
     $('#work-count').textContent = visible.length;
     $('#filter-status').textContent = `显示${filter === 'all'?'全部':categories[filter]} ${visible.length} 个项目`;
   };
@@ -91,12 +125,26 @@ if ($('#project-gallery')) {
     $('#project-gallery').innerHTML = p.pages.map((n,i) => `<figure><button class="gallery-image" type="button" data-image="${i}" aria-label="放大查看：${p.title}，${p.labels[i]}，第 ${i+1} 张">${portfolioImage(n, p.title + ' — ' + p.labels[i], contentImageSizes, i === 0 ? 'high' : 'low')}<span class="enlarge-hint" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M8 3H3v5m13-5h5v5M3 16v5h5m13-5v5h-5"/></svg>放大查看</span></button><figcaption><span>${p.labels[i]}</span><span>${String(i+1).padStart(2,'0')} / ${String(p.pages.length).padStart(2,'0')}</span></figcaption></figure>`).join('');
     const next = projects[(projectIndex+1)%projects.length];
     $('#project-next').innerHTML = `<a href="project.html?work=${next.id}"><div><span>下一个项目</span><h2>${next.title}</h2></div>${arrow}${portfolioImage(next.cover, next.title + '预览', '(max-width: 1000px) 160px, 220px')}</a>`;
+    observeImages($('#project-content'));
     const dialog = $('#lightbox');
+    let imageRequest = 0;
     let currentImage = 0;
     const showImage = (index) => {
       currentImage = (index + p.pages.length) % p.pages.length;
       const n = p.pages[currentImage];
-      $('#lightbox-image').src = pageImage(n);
+      const request = ++imageRequest;
+      const image = $('#lightbox-image');
+      const preview = document.querySelector(`[data-image="${currentImage}"] img`);
+      const original = pageImage(n);
+      // Reuse the decoded artwork while its untouched original downloads.
+      if (preview?.complete && preview.naturalWidth && !preview.currentSrc.startsWith('data:')) {
+        image.src = preview.currentSrc;
+        const full = new Image();
+        full.src = original;
+        full.decode().then(() => {
+          if (request === imageRequest && dialog.open) image.src = original;
+        }).catch(() => {}); // Keep the working preview if the original fails.
+      } else image.src = original;
       $('#lightbox-image').alt = `${p.title} — ${p.labels[currentImage]}`;
       $('#lightbox-caption').textContent = `${p.labels[currentImage]} / ${currentImage+1} of ${p.pages.length}`;
       $('#lightbox-original').href = pageImage(n);
@@ -110,7 +158,7 @@ if ($('#project-gallery')) {
     $('.lightbox-prev').addEventListener('click',()=>showImage(currentImage-1));
     $('.lightbox-next').addEventListener('click',()=>showImage(currentImage+1));
     if(p.pages.length === 1) {$('.lightbox-prev').hidden=true;$('.lightbox-next').hidden=true;}
-    dialog.addEventListener('close',()=>document.body.classList.remove('image-open'));
+    dialog.addEventListener('close',()=>{imageRequest++;document.body.classList.remove('image-open');});
     dialog.addEventListener('click',event=>{if(event.target === dialog || event.target.classList.contains('lightbox-stage'))dialog.close();});
     dialog.addEventListener('keydown',event=>{
       if(event.key === 'ArrowRight'){event.preventDefault();showImage(currentImage+1);}
